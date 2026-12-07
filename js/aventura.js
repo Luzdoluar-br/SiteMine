@@ -45,7 +45,7 @@
 
   const guardar = {
     ler(k, pad = "") { try { return localStorage.getItem(k) ?? pad; } catch { return pad; } },
-    gravar(k, v) { try { localStorage.setItem(k, v); } catch { /* sem armazenamento */ } },
+    gravar(k, v) { try { if (v) localStorage.setItem(k, v); else localStorage.removeItem(k); } catch { /* sem armazenamento */ } },
   };
   const pref = {
     som: guardar.ler("av_som", "0") === "1",
@@ -93,6 +93,7 @@
     }
     if (r.status === 401 || r.status === 403) {
       if (r.status === 403) { mostrar("av-entrar"); return aviso(d.mensagem || "Você precisa estar no servidor da Vulpus no Discord."); }
+      guardar.gravar("vulpus_sessao", ""); // sessão vencida: tira do navegador, senão o "Entrar" volta para cá sem logar
       return mostrar("av-entrar");
     }
     if (!r.ok || !d.ok) { mostrar("av-menu"); return aviso(d.mensagem || "Não consegui carregar a Aventura agora."); }
