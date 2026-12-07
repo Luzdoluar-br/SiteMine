@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://site-production-f47b.up.railway.app/aventura/</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://site-production-f47b.up.railway.app/colecao/</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
   <url><loc>https://site-production-f47b.up.railway.app/como-entrar/</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
   <url><loc>https://site-production-f47b.up.railway.app/comunidade/</loc><changefreq>hourly</changefreq><priority>0.9</priority></url>

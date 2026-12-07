@@ -1,0 +1,154 @@
+<!--pagina {"rota":"aventura","titulo":"Forgotten Depths · Daily Aventura · Vulpus","descricao":"Forgotten Depths: desça às ruínas da floresta, enfrente o Guardião da Raiz Antiga e leve Caudas para casa. O Daily da Vulpus, jogado em modo aventura.","secao":"aventura","css":["base","paginas","aventura"],"js":["aventura-nucleo","aventura-motor","aventura"],"prioridade":0.7,"freq":"weekly"}-->
+<header class="cabeca cabeca-simples">
+  <div class="miolo cabeca-in">
+    <div>
+      <p class="sobretitulo">Daily Aventura</p>
+      <h1>Forgotten <em>Depths.</em></h1>
+      <p class="lead">Uma descida curta às ruínas esquecidas da floresta. Limpe as salas, escolha relíquias, derrote o Guardião da Raiz Antiga e leve Caudas para a toca. Ou pare por aqui, quando achar que já arriscou demais.</p>
+    </div>
+  </div>
+</header>
+
+<section class="faixa faixa-escura av-sec" aria-label="Forgotten Depths">
+  <div class="miolo">
+    <p class="av-aviso" id="av-erro" role="alert" hidden></p>
+
+    <div class="av-carregando" id="av-carregando"><div class="esqueleto"></div><div class="esqueleto"></div></div>
+
+    <div class="av-entrar" id="av-entrar" hidden>
+      <div>
+        <h2>Entre com o Discord para jogar</h2>
+        <p>O jogo guarda suas partidas, seus recordes e o seu Daily. Para isso, o site precisa saber quem é você (e você precisa estar no servidor da Vulpus).</p>
+      </div>
+      <a class="botao" href="{{raiz}}conta/?entrar=1&amp;volta=aventura">Entrar com Discord <svg aria-hidden="true"><use href="#seta"/></svg></a>
+    </div>
+
+    <div class="av-menu" id="av-menu" hidden>
+      <div class="av-cartoes">
+        <article class="av-cartao av-cartao-daily" aria-labelledby="av-t-daily">
+          <p class="sobretitulo">Valendo o Daily de hoje</p>
+          <h2 id="av-t-daily">Jogar Daily (Aventura)</h2>
+          <p id="av-daily-texto">Carregando.</p>
+          <ul class="av-lista">
+            <li>O Daily de hoje é <b>um só</b>: ou você resgata no Discord, ou joga a aventura.</li>
+            <li>Sequência, Jornada e Caudas do Daily contam igual nas duas formas.</li>
+            <li>As Caudas que você acha na masmorra só viram suas se você <b>parar por aqui</b> ou vencer. Se morrer, perde só essas, nunca a sequência.</li>
+          </ul>
+          <p class="av-teto" id="av-teto"></p>
+          <div class="av-acoes">
+            <button class="botao" type="button" id="av-jogar-daily">Jogar Daily (Aventura)</button>
+            <button class="botao botao-fio" type="button" id="av-continuar" hidden>Continuar partida</button>
+          </div>
+        </article>
+
+        <article class="av-cartao" aria-labelledby="av-t-treino">
+          <p class="sobretitulo">Sem pressão</p>
+          <h2 id="av-t-treino">Treino livre</h2>
+          <p>A mesma masmorra, sem Caudas e sem gastar o Daily. Serve para aprender os inimigos e testar relíquias. Os recordes e as conquistas contam.</p>
+          <div class="av-acoes">
+            <button class="botao botao-fio" type="button" id="av-jogar-treino">Começar treino</button>
+            <button class="botao botao-fio" type="button" id="av-ver-tutorial">Como jogar</button>
+          </div>
+        </article>
+      </div>
+
+      <details class="av-bloco av-como" id="av-como">
+        <summary>Como jogar</summary>
+        <ol class="av-passos" id="av-passos-menu"></ol>
+      </details>
+
+      <div class="av-colunas">
+        <section class="av-bloco" aria-labelledby="av-t-rec">
+          <h3 id="av-t-rec">Seus recordes</h3>
+          <dl class="av-dados" id="av-recordes"></dl>
+        </section>
+        <section class="av-bloco" aria-labelledby="av-t-conq">
+          <h3 id="av-t-conq">Conquistas</h3>
+          <ul class="av-conquistas" id="av-conquistas"></ul>
+        </section>
+        <section class="av-bloco" aria-labelledby="av-t-hist">
+          <h3 id="av-t-hist">Últimas partidas</h3>
+          <ol class="av-historico" id="av-historico"></ol>
+        </section>
+      </div>
+    </div>
+
+    <div class="av-jogo" id="av-jogo" hidden>
+      <div class="av-barra">
+        <div class="av-info" aria-live="off">
+          <span class="av-chip">Salas <b id="av-salas">0</b></span>
+          <span class="av-chip">Caudas acumuladas <b id="av-acumulado">0</b> <small>(temporárias)</small></span>
+          <span class="av-chip" id="av-chip-garantido">Garantidas se parar <b id="av-garantido">0</b></span>
+          <span class="av-chip av-modo" id="av-modo">Daily</span>
+        </div>
+        <div class="av-botoes">
+          <button class="botao botao-pequeno botao-fio" type="button" id="av-pausar">Pausar</button>
+          <button class="botao botao-pequeno" type="button" id="av-parar">PARAR POR AQUI</button>
+        </div>
+      </div>
+
+      <div class="av-palco" id="av-palco">
+        <canvas id="av-canvas" width="480" height="352" aria-label="Masmorra de Forgotten Depths" role="img"></canvas>
+        <canvas id="av-mini" width="84" height="84" aria-hidden="true"></canvas>
+        <p class="av-msg" id="av-msg" role="status" aria-live="polite"></p>
+
+        <div class="av-toque" id="av-toque" hidden>
+          <div class="av-joy" id="av-joy" aria-label="Direcional: arraste para andar"><div class="av-joy-bola" id="av-joy-bola"></div></div>
+          <button class="av-bt av-bt-hab" type="button" id="av-bt-hab" aria-label="Habilidade: deslize">Deslizar</button>
+          <button class="av-bt av-bt-atq" type="button" id="av-bt-atq" aria-label="Atacar (segure)">Atacar</button>
+          <button class="av-bt av-bt-pausa" type="button" id="av-bt-pausa" aria-label="Pausar">Pausa</button>
+        </div>
+
+        <div class="av-tela" id="av-pausa" role="dialog" aria-modal="true" aria-labelledby="av-t-pausa" hidden>
+          <div class="av-caixa">
+            <h2 id="av-t-pausa">Jogo pausado</h2>
+            <p>A aventura espera por você. O relógio da partida continua correndo no servidor.</p>
+            <div class="av-acoes">
+              <button class="botao" type="button" id="av-voltar">Continuar</button>
+              <button class="botao botao-fio" type="button" id="av-pausa-parar">Parar por aqui</button>
+            </div>
+            <label class="av-opcao"><input type="checkbox" id="av-som"> Sons</label>
+            <label class="av-opcao"><input type="checkbox" id="av-reduzir"> Menos movimento (sem tremor e com menos faíscas)</label>
+          </div>
+        </div>
+
+        <div class="av-tela" id="av-confirma" role="dialog" aria-modal="true" aria-labelledby="av-t-conf" hidden>
+          <div class="av-caixa">
+            <h2 id="av-t-conf">Parar por aqui?</h2>
+            <p id="av-conf-texto"></p>
+            <p class="av-pequeno" id="av-conf-aviso"></p>
+            <div class="av-acoes">
+              <button class="botao" type="button" id="av-conf-sim">Sim, parar por aqui</button>
+              <button class="botao botao-fio" type="button" id="av-conf-nao">Continuar jogando</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="av-tela" id="av-tutorial" role="dialog" aria-modal="true" aria-labelledby="av-t-tut" hidden>
+          <div class="av-caixa av-caixa-larga">
+            <h2 id="av-t-tut">Como jogar</h2>
+            <ol class="av-passos" id="av-passos"></ol>
+            <div class="av-acoes"><button class="botao" type="button" id="av-tut-ok">Entendi</button></div>
+          </div>
+        </div>
+
+        <div class="av-tela" id="av-fim" role="dialog" aria-modal="true" aria-labelledby="av-fim-titulo" hidden>
+          <div class="av-caixa av-caixa-larga">
+            <h2 id="av-fim-titulo">Fim da partida</h2>
+            <p id="av-fim-texto"></p>
+            <dl class="av-dados" id="av-fim-dados"></dl>
+            <p class="av-daily-pago" id="av-fim-daily" hidden></p>
+            <ul class="av-novas" id="av-fim-conquistas"></ul>
+            <div class="av-acoes">
+              <button class="botao" type="button" id="av-fim-menu">Voltar ao menu</button>
+              <button class="botao botao-fio" type="button" id="av-fim-treino">Jogar treino</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="av-reliquias" id="av-reliquias" aria-label="Relíquias desta partida"></ul>
+      <p class="av-ajuda">Teclado: WASD anda · setas atiram · espaço desliza · Esc pausa. Mouse: mire e clique. Celular: direcional à esquerda, botões à direita.</p>
+    </div>
+  </div>
+</section>

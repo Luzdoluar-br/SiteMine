@@ -1,0 +1,102 @@
+/* =====================================================================================================================
+   VULPUS · Forgotten Depths (aventura/): menu do Daily Aventura, tela do jogo, controles de toque e telas de pausa/fim.
+   Mesma regra da casa: cores chapadas, nada de vidro. O que brilha é lanterna. Fundos escuros, laranja/dourado e roxo.
+   ===================================================================================================================== */
+.av-sec { background: var(--noite); }
+.av-aviso { background: #3a1511; border: 1px solid var(--alerta); color: #ffd9d2; padding: 12px 16px; border-radius: var(--raio); margin: 0 0 18px; }
+.av-carregando { display: grid; gap: 14px; }
+
+.av-entrar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 32px; background: var(--madeira); border: 1px solid var(--couro); border-radius: var(--raio); padding: clamp(20px, 3vw, 32px); }
+.av-entrar h2 { margin: 0 0 6px; font-size: 1.5rem; }
+.av-entrar p { margin: 0; max-width: 58ch; color: var(--suave); }
+
+.av-cartoes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 18px; }
+.av-cartao { background: var(--madeira); border: 1px solid var(--couro); border-radius: var(--raio); padding: clamp(20px, 3vw, 30px); display: flex; flex-direction: column; gap: 10px; }
+.av-cartao-daily { border-color: var(--laranja); background: #2a1a10; }
+.av-cartao h2 { margin: 0; font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); }
+.av-cartao p { margin: 0; }
+.av-lista { margin: 4px 0; padding-left: 1.2em; color: var(--creme); display: grid; gap: 4px; font-size: 1rem; }
+.av-teto { color: var(--brasa); font-weight: 700; margin: 0; }
+.av-acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: auto; padding-top: 10px; }
+
+.av-colunas { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; margin-top: 18px; }
+.av-bloco { background: var(--madeira-esc); border: 1px solid rgba(239, 227, 203, .14); border-radius: var(--raio); padding: 18px 20px; }
+.av-bloco h3 { margin: 0 0 10px; font-size: 1.2rem; }
+.av-dados { margin: 0; display: grid; grid-template-columns: 1fr auto; gap: 6px 14px; }
+.av-dados dt { color: var(--suave); }
+.av-dados dd { margin: 0; font-weight: 700; text-align: right; }
+.av-conquistas { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.av-conquistas li { display: grid; gap: 0; padding-left: 12px; border-left: 3px solid rgba(239, 227, 203, .2); color: var(--suave); }
+.av-conquistas li.ok { border-left-color: var(--brasa); color: var(--creme); }
+.av-conquistas li b { font-size: 1rem; }
+.av-conquistas li small { font-size: .88rem; }
+.av-historico { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.av-historico li { display: flex; justify-content: space-between; gap: 10px; font-size: .98rem; border-bottom: 1px solid rgba(239, 227, 203, .1); padding-bottom: 6px; }
+.av-historico li span:last-child { color: var(--suave); text-align: right; }
+.av-vazio { color: var(--suave); }
+
+/* ---------- jogo */
+.av-barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-bottom: 12px; }
+.av-info { display: flex; flex-wrap: wrap; gap: 8px; }
+.av-chip { background: var(--madeira-esc); border: 1px solid rgba(239, 227, 203, .16); border-radius: var(--raio); padding: 4px 10px; font-size: .95rem; }
+.av-chip b { color: var(--ouro, #f2c14e); font-variant-numeric: tabular-nums; }
+.av-chip small { color: var(--suave); }
+.av-modo { color: var(--brasa); font-weight: 700; }
+.av-botoes { display: flex; gap: 10px; }
+#av-parar { background: var(--laranja); }
+
+.av-palco { position: relative; width: min(100%, 960px); margin-inline: auto; aspect-ratio: 480 / 352; background: #0e0b12; border: 2px solid var(--couro); border-radius: var(--raio); overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overscroll-behavior: contain; }
+.av-palco canvas#av-canvas { display: block; width: 100%; height: 100%; image-rendering: pixelated; image-rendering: crisp-edges; touch-action: none; outline: none; }
+.av-palco canvas#av-mini { position: absolute; top: 8px; right: 8px; width: 15%; max-width: 110px; aspect-ratio: 1; background: rgba(14, 11, 18, .72); border: 1px solid rgba(239, 227, 203, .25); border-radius: var(--raio); pointer-events: none; }
+.av-msg { position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%); margin: 0; max-width: 90%; text-align: center; font-size: .98rem; font-weight: 700; color: #fff3d6; background: rgba(14, 11, 18, .78); padding: 4px 12px; border-radius: var(--raio); opacity: 0; transition: opacity .25s; pointer-events: none; }
+.av-msg.vis { opacity: 1; }
+
+.av-tela { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: 14px; background: rgba(8, 6, 12, .86); overflow-y: auto; }
+.av-tela[hidden] { display: none; }
+.av-caixa { width: min(100%, 440px); background: var(--madeira); border: 1px solid var(--laranja); border-radius: var(--raio); padding: clamp(16px, 3vw, 26px); display: grid; gap: 10px; max-height: 100%; overflow-y: auto; }
+.av-caixa-larga { width: min(100%, 560px); }
+.av-caixa h2 { margin: 0; font-size: clamp(1.3rem, 1rem + 1vw, 1.8rem); }
+.av-caixa p { margin: 0; }
+.av-pequeno { font-size: .92rem; color: var(--suave); }
+.av-opcao { display: flex; align-items: center; gap: 8px; font-size: .95rem; color: var(--suave); }
+.av-opcao input { width: 20px; height: 20px; }
+.av-passos { margin: 0; padding-left: 1.25em; display: grid; gap: 6px; font-size: .98rem; }
+.av-daily-pago { background: #1d2a18; border-left: 3px solid var(--verde); padding: 8px 12px; margin: 0; }
+.av-novas { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; color: var(--ouro, #f2c14e); font-weight: 700; }
+.av-novas:empty { display: none; }
+.av-fim-venceu h2 { color: var(--brasa); }
+
+.av-reliquias { list-style: none; margin: 12px auto 0; padding: 0; width: min(100%, 960px); display: flex; flex-wrap: wrap; gap: 8px; min-height: 28px; }
+.av-reliquias li { background: var(--madeira-esc); border: 1px solid rgba(239, 227, 203, .2); border-radius: var(--raio); padding: 3px 10px; font-size: .9rem; }
+.av-reliquias li.rara { border-color: #6fc0ff; }
+.av-reliquias li.epica { border-color: #b58cff; color: #e5d4ff; }
+.av-reliquias li.comum { border-color: #f2c14e; }
+.av-ajuda { width: min(100%, 960px); margin: 8px auto 0; font-size: .88rem; color: var(--suave); }
+
+/* ---------- controles de toque (só quando há toque) */
+.av-toque { position: absolute; inset: 0; pointer-events: none; touch-action: none; }
+.av-toque[hidden] { display: none; }
+.av-joy { position: absolute; left: 4%; bottom: 6%; width: clamp(96px, 26%, 150px); aspect-ratio: 1; border-radius: 50%; background: rgba(239, 227, 203, .10); border: 2px solid rgba(239, 227, 203, .32); pointer-events: auto; touch-action: none; }
+.av-joy-bola { position: absolute; left: 50%; top: 50%; width: 42%; height: 42%; margin: -21% 0 0 -21%; border-radius: 50%; background: rgba(245, 154, 59, .75); border: 2px solid #fff3d6; pointer-events: none; }
+.av-bt { position: absolute; pointer-events: auto; touch-action: none; border-radius: 50%; border: 2px solid rgba(255, 243, 214, .7); background: rgba(229, 115, 28, .55); color: #fff; font: 700 .85rem var(--f-texto); cursor: pointer; padding: 0; -webkit-tap-highlight-color: transparent; }
+.av-bt:active, .av-bt.on { background: rgba(245, 154, 59, .95); }
+.av-bt-atq { right: 4%; bottom: 8%; width: clamp(78px, 21%, 120px); aspect-ratio: 1; font-size: 1rem; }
+.av-bt-hab { right: calc(4% + clamp(78px, 21%, 120px) + 10px); bottom: 5%; width: clamp(58px, 15%, 86px); aspect-ratio: 1; background: rgba(123, 75, 183, .6); }
+.av-bt-pausa { left: 4%; top: 22%; width: clamp(44px, 11%, 60px); aspect-ratio: 1; background: rgba(23, 18, 14, .6); font-size: .72rem; }
+.av-jogando-toque .topo, .av-jogando-toque .barra-celular { display: none; }
+
+@media (max-width: 700px) {
+  .av-sec { padding-block: 24px 90px; }
+  .av-botoes { width: 100%; }
+  .av-botoes .botao { flex: 1; }
+  .av-palco { border-width: 1px; }
+  .av-ajuda { display: none; }
+}
+@media (hover: none) and (pointer: coarse) { .av-ajuda { display: none; } }
+@media (prefers-reduced-motion: reduce) { .av-msg { transition: none; } }
+
+.av-menu, .av-jogo { display: block; }
+.av-menu[hidden], .av-jogo[hidden] { display: none; }
+.av-como { margin-top: 18px; }
+.av-como summary { cursor: pointer; font-weight: 700; font-size: 1.1rem; }
+.av-como .av-passos { margin-top: 10px; }

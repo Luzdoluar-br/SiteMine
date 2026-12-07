@@ -8,7 +8,7 @@ const API = "https://botmine-production-70b0.up.railway.app";
 const CHAVE_SESSAO = "vulpus_sessao";
 const CHAVE_NUMERO = "vulpus_login_n";
 const CHAVE_VOLTA = "vulpus_login_volta";
-const VOLTAS = new Set(["habilidades", "home", "comunidade"]); // páginas para onde o login pode devolver
+const VOLTAS = new Set(["habilidades", "home", "comunidade", "aventura"]); // páginas para onde o login pode devolver
 
 const $ = (id) => document.getElementById(id);
 

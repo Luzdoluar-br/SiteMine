@@ -31,6 +31,7 @@ PÁGINAS E O QUE ELAS USAM (tudo ao vivo vem da API do bot, em https://botmine-p
   /mural/            novidades, Kiza e transparência (?tipo=transp)         /painel/api/publico/mural
   /jogador/          perfil público (?id= ou ?nick=)                        /painel/api/publico/jogador
   /habilidades/      Árvore de Talentos (login com Discord)                 /painel/api/publico/talentos, /painel/api/talentos[/salvar|/redistribuir]
+  /aventura/         Forgotten Depths, Daily Aventura (login com Discord)    /painel/api/aventura/[estado|iniciar|sala|finalizar]  (regras e limitações: BotVulpus/docs/AVENTURA.md)
   /plataforma/       o que a plataforma faz; lista de clãs ao vivo          /site/resumo
   /parceiros/        Mega Parceiros ativos (ordem de entrada)               /site/parceiros  (só nome, descricao, convite, icone, desde)
   /seja-parceiro/    parceria normal x Mega Parceria, requisitos, processo (texto, nada ao vivo)
