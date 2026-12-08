@@ -911,7 +911,7 @@
       par("Coroado em", h.coroado_em ? fmtData(h.coroado_em) : "sem data");
       par("Reinado até", h.fim ? fmtData(h.fim) : "sem data");
       par("Duração", duracaoLonga(h.duracao_s));
-      par("Maior tempo", horas(h.maior_s));
+      par("Maior tempo", horas(h.maximo_s ?? h.maior_s));
       li.append(cab, dl);
       alvo.append(li);
     }
