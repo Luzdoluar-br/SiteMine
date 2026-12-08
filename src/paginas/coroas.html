@@ -1,0 +1,100 @@
+<!--pagina {"rota":"coroas","titulo":"The Three Crowns · Vulpus","descricao":"Três dimensões, três soberanos: o rei do Overworld, do Nether e do End é quem mais acumulou tempo em cada uma. Veja quem reina e a história dos antigos reis.","secao":"coroas","css":["base","paginas","coroas"],"js":["coroas"],"prioridade":0.8,"freq":"hourly"}-->
+<header class="cabeca cabeca-simples coroas-cabeca">
+  <div class="miolo cabeca-in">
+    <div>
+      <p class="sobretitulo">Monarquia dimensional</p>
+      <h1>The Three <em>Crowns</em></h1>
+      <p class="lead coroas-sub">Three dimensions. Three rulers. One world.</p>
+      <p class="coroas-regra"><strong>Mate um rei e roube metade do tempo dele.</strong></p>
+    </div>
+  </div>
+</header>
+
+<section class="faixa faixa-escura coroas-sala" aria-labelledby="titulo-vitrines">
+  <div class="miolo">
+    <h2 class="so-leitor" id="titulo-vitrines">Os três soberanos</h2>
+    <p class="coroas-aviso" id="aviso-demo" hidden>Modo demonstração: nomes, tempos e skins são fictícios.</p>
+    <p class="coroas-aviso coroas-aviso-erro" id="estado" role="status" hidden>Não consegui ler os reis agora. Tente de novo em instantes.</p>
+    <div class="vitrines">
+      <article class="vitrine dim-overworld" id="v-overworld" data-dim="overworld" data-estado="carregando" tabindex="0" role="group" aria-label="Verdant Regalia, Rei do Overworld">
+        <canvas class="vitrine-tela" aria-hidden="true"></canvas>
+        <header class="vitrine-topo">
+          <p class="vitrine-dim">Overworld</p>
+          <h2>Verdant Regalia</h2>
+          <p class="vitrine-titulo">Rei do Overworld</p>
+        </header>
+        <div class="vitrine-dados" hidden>
+          <p class="rei-nome"></p>
+          <p class="trono-vazio"></p>
+          <dl class="rei-dados">
+            <div><dt>Tempo dimensional</dt><dd class="dado-tempo"></dd></div>
+            <div><dt>Reinado atual</dt><dd class="dado-reinado"></dd></div>
+            <div><dt>Coroado em</dt><dd class="dado-desde"></dd></div>
+          </dl>
+          <p class="aviso-skin" hidden>Skin não enviada</p>
+        </div>
+        <p class="vitrine-dica"><span class="dica-pc">Passe o mouse para revelar</span><span class="dica-toque">Toque para revelar</span></p>
+      </article>
+      <article class="vitrine dim-nether" id="v-nether" data-dim="nether" data-estado="carregando" tabindex="0" role="group" aria-label="Infernal Sovereign, Rei do Nether">
+        <canvas class="vitrine-tela" aria-hidden="true"></canvas>
+        <header class="vitrine-topo">
+          <p class="vitrine-dim">Nether</p>
+          <h2>Infernal Sovereign</h2>
+          <p class="vitrine-titulo">Rei do Nether</p>
+        </header>
+        <div class="vitrine-dados" hidden>
+          <p class="rei-nome"></p>
+          <p class="trono-vazio"></p>
+          <dl class="rei-dados">
+            <div><dt>Tempo dimensional</dt><dd class="dado-tempo"></dd></div>
+            <div><dt>Reinado atual</dt><dd class="dado-reinado"></dd></div>
+            <div><dt>Coroado em</dt><dd class="dado-desde"></dd></div>
+          </dl>
+          <p class="aviso-skin" hidden>Skin não enviada</p>
+        </div>
+        <p class="vitrine-dica"><span class="dica-pc">Passe o mouse para revelar</span><span class="dica-toque">Toque para revelar</span></p>
+      </article>
+      <article class="vitrine dim-end" id="v-end" data-dim="end" data-estado="carregando" tabindex="0" role="group" aria-label="Void Emperor, Rei do End">
+        <canvas class="vitrine-tela" aria-hidden="true"></canvas>
+        <header class="vitrine-topo">
+          <p class="vitrine-dim">The End</p>
+          <h2>Void Emperor</h2>
+          <p class="vitrine-titulo">Rei do End</p>
+        </header>
+        <div class="vitrine-dados" hidden>
+          <p class="rei-nome"></p>
+          <p class="trono-vazio"></p>
+          <dl class="rei-dados">
+            <div><dt>Tempo dimensional</dt><dd class="dado-tempo"></dd></div>
+            <div><dt>Reinado atual</dt><dd class="dado-reinado"></dd></div>
+            <div><dt>Coroado em</dt><dd class="dado-desde"></dd></div>
+          </dl>
+          <p class="aviso-skin" hidden>Skin não enviada</p>
+        </div>
+        <p class="vitrine-dica"><span class="dica-pc">Passe o mouse para revelar</span><span class="dica-toque">Toque para revelar</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="faixa faixa-madeira coroas-regras" aria-labelledby="titulo-regras">
+  <div class="miolo coroas-regras-in">
+    <div>
+      <p class="sobretitulo">Como funciona</p>
+      <h2 id="titulo-regras">Um trono se ganha <em>com tempo.</em></h2>
+    </div>
+    <div class="coroas-texto">
+      <p>O rei de cada dimensão é quem tem o <strong>maior tempo acumulado nela</strong>, contado só a partir do lançamento do sistema. Não há escolha, compra nem sorteio: é presença.</p>
+      <p><strong>Mate um rei e roube metade do tempo dele.</strong> A morte precisa ser feita por outro jogador que não seja do time dele, e vale em qualquer lugar do servidor. O mesmo par só rouba uma vez a cada 6 horas.</p>
+      <p>Quer aparecer aqui com a sua skin de verdade? Use o comando <code>/skin</code> no Discord da Vulpus e anexe o arquivo PNG (64x64) da sua skin. Sem skin enviada, o rei aparece com uma skin padrão.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faixa faixa-escura coroas-legado" aria-labelledby="titulo-legado">
+  <div class="miolo">
+    <p class="sobretitulo">Os antigos soberanos</p>
+    <h2 id="titulo-legado">Legacy of <em>Kings</em></h2>
+    <ol class="legado-lista" id="legado-lista" aria-live="polite"><li class="legado-vazio">Carregando a história dos reis...</li></ol>
+  </div>
+</section>

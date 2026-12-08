@@ -1,0 +1,84 @@
+/* =====================================================================================================================
+   THE THREE CROWNS · vitrines dos três reis (coroas/). As cores de cada dimensão vêm das paletas das coroas.
+   Cenário e personagem são desenhados no <canvas> por js/coroas.js; aqui ficam só o quadro, os textos e a lista de reis antigos.
+   ===================================================================================================================== */
+.dim-overworld { --dc: #20c978; --dl: #8dffd0; --df: #123d2b; }
+.dim-nether { --dc: #d82935; --dl: #ff8a52; --df: #741820; }
+.dim-end { --dc: #9661e8; --dl: #d8b9ff; --df: #43236f; }
+
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- cabeçalho */
+.coroas-cabeca { border-bottom-color: #8f7236; }
+.coroas-cabeca h1 { letter-spacing: .02em; text-transform: uppercase; }
+.coroas-sub { margin: 14px 0 0; font-style: italic; color: #e7e1c8; font-family: var(--f-titulo); font-size: clamp(1.25rem, 1.05rem + .8vw, 1.7rem); }
+.coroas-regra { margin: 18px 0 0; color: var(--brasa); font-size: 1.1rem; }
+
+/* ---------- sala das vitrines */
+.coroas-sala { padding-block: clamp(28px, 4vw, 56px) clamp(40px, 6vw, 80px); background-color: #0d0a10; }
+.coroas-aviso { margin: 0 0 18px; padding: 10px 14px; border: 1px dashed rgba(239, 227, 203, .4); color: var(--suave); font-size: .98rem; }
+.coroas-aviso-erro { border-color: var(--alerta); color: #f3b3a8; }
+.vitrines { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.8vw, 26px); }
+
+.vitrine {
+  position: relative; aspect-ratio: 4 / 6; min-height: 460px; overflow: hidden; cursor: pointer; isolation: isolate;
+  background: #05040a; border: 1px solid color-mix(in srgb, var(--dc) 55%, #000); border-radius: var(--raio);
+  transition: border-color .5s, box-shadow .5s;
+}
+.vitrine:hover, .vitrine.revelada, .vitrine:focus-visible { border-color: var(--dl); box-shadow: 0 0 0 1px var(--dl), 0 14px 46px -18px var(--dc); }
+.vitrine:focus-visible { outline: 2px solid var(--dl); outline-offset: 3px; }
+.vitrine-tela { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; z-index: 0; }
+
+.vitrine-topo { position: absolute; left: 0; right: 0; top: 0; z-index: 2; padding: 14px 16px 10px; background: rgba(5, 4, 10, .5); pointer-events: none; border-bottom: 1px solid color-mix(in srgb, var(--dc) 40%, transparent); }
+.vitrine-dim { margin: 0; font-family: var(--f-pixel); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dl); }
+.vitrine h2 { margin: 3px 0 0; font-size: clamp(1.3rem, 1rem + .7vw, 1.65rem); letter-spacing: .02em; text-transform: uppercase; color: #fff7e6; text-shadow: 0 2px 0 rgba(0, 0, 0, .6); }
+.vitrine-titulo { margin: 2px 0 0; font-size: .95rem; color: var(--suave); }
+
+.vitrine-dados {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 12px 16px 14px; pointer-events: none;
+  background: rgba(5, 4, 10, .84); border-top: 2px solid var(--dc);
+  opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease;
+}
+.vitrine.revelada .vitrine-dados, .vitrine[data-estado="vazio"] .vitrine-dados, .vitrine[data-estado="erro"] .vitrine-dados { opacity: 1; transform: none; }
+.rei-nome { margin: 0; font-family: var(--f-titulo); font-weight: 800; font-size: clamp(1.5rem, 1.2rem + .8vw, 2rem); line-height: 1.05; color: var(--dl); overflow-wrap: anywhere; }
+.trono-vazio { margin: 0; font-family: var(--f-titulo); font-weight: 700; font-size: 1.25rem; letter-spacing: .12em; text-transform: uppercase; color: var(--suave); text-align: center; padding: 6px 0; }
+.vitrine[data-estado="rei"] .trono-vazio, .vitrine[data-estado="vazio"] .rei-nome, .vitrine[data-estado="vazio"] .rei-dados, .vitrine[data-estado="erro"] .rei-nome, .vitrine[data-estado="erro"] .rei-dados { display: none; }
+.rei-dados { margin: 8px 0 0; display: grid; gap: 4px; }
+.rei-dados div { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid rgba(239, 227, 203, .14); padding-top: 4px; }
+.rei-dados dt { color: var(--suave); font-size: .92rem; }
+.rei-dados dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; color: var(--creme); text-align: right; }
+.aviso-skin { margin: 8px 0 0; font-size: .8rem; color: var(--pedra); font-style: italic; }
+
+.vitrine-dica { position: absolute; left: 0; right: 0; bottom: 16px; z-index: 2; margin: 0; text-align: center; pointer-events: none; font-size: .95rem; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); text-shadow: 0 1px 0 #000; transition: opacity .4s; }
+.vitrine.revelada .vitrine-dica, .vitrine[data-estado="vazio"] .vitrine-dica, .vitrine[data-estado="erro"] .vitrine-dica { opacity: 0; }
+.dica-toque { display: none; }
+@media (hover: none) { .dica-pc { display: none; } .dica-toque { display: inline; } }
+
+/* ---------- regras */
+.coroas-regras-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 28px clamp(28px, 5vw, 72px); align-items: start; }
+.coroas-texto p { margin: 0 0 14px; max-width: 62ch; }
+.coroas-texto strong { color: var(--brasa); }
+
+/* ---------- legado dos reis */
+.coroas-legado h2 { margin-bottom: 26px; }
+.legado-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.legado-item { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 8px 24px; align-items: center; padding: 16px 6px; border-top: 1px solid rgba(239, 227, 203, .2); }
+.legado-item:last-child { border-bottom: 1px solid rgba(239, 227, 203, .2); }
+.legado-cab { display: flex; flex-direction: column; gap: 2px; border-left: 3px solid var(--dc); padding-left: 12px; }
+.legado-dim { font-family: var(--f-pixel); font-size: .66rem; letter-spacing: .14em; text-transform: uppercase; color: var(--dl); }
+.legado-nome { font-family: var(--f-titulo); font-size: 1.5rem; line-height: 1.1; overflow-wrap: anywhere; }
+.legado-dados { margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 18px; }
+.legado-dados dt { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--suave); }
+.legado-dados dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums lining-nums; }
+.legado-vazio { margin: 0; color: var(--suave); padding: 18px 0; list-style: none; }
+
+@media (max-width: 960px) {
+  .vitrines { grid-template-columns: 1fr; max-width: 480px; margin-inline: auto; gap: 20px; }
+  .vitrine { aspect-ratio: 4 / 5.4; }
+  .coroas-regras-in { grid-template-columns: 1fr; }
+  .legado-item { grid-template-columns: 1fr; }
+  .legado-dados { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vitrine, .vitrine-dados, .vitrine-dica { transition: none; }
+}

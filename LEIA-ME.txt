@@ -71,5 +71,11 @@ VITRINE KITSUNE (cores, loja decorativa)
   Os dados vêm de data/kitsune.json e os ícones de img/decor/. Gere de novo sempre que mudar uma cor ou um bloco do jogo:
       cd ../BotVulpus/addon && python tools/gerar_dados_site.py     (escreve nesta pasta; depois é só commitar e dar push aqui)
 
+THE THREE CROWNS (página /coroas/)
+  Vitrines dos três reis (Overworld, Nether, End). Canvas 2D com renderizador 3D próprio em js/coroas.js (sem biblioteca).
+  Dados: GET /painel/api/publico/reis (bot). Modelos das coroas: data/coroas_caixas.json (gerado em BotVulpus/docs/the-three-crowns/).
+  Skin do rei: o jogador envia com /skin no Discord; sem skin, usa img/coroas/padrao.png.
+  Teste sem o bot: /coroas/?demo=1 (dados falsos, skins em img/coroas/demo/); ?demo=1&abrir=1 já mostra tudo revelado.
+
 PUBLICAR: o Railway serve esta pasta (site-production). Dá push na branch publicada. Não precisa rodar nada no servidor.
 HISTÓRICO: a versão anterior (noite índigo, "lenda das nove caudas" como rolagem) está no git, na branch main antes da reformulação.
